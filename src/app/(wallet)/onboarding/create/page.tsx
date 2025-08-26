@@ -8,11 +8,9 @@ import { useToastStore } from "@/components/Toast";
 import { useRouter } from "next/navigation";
 import Modal from "@/components/Modal";
 import { Cog, Check } from "lucide-react";
-import Link from "next/link";
-
 export default function CreateWalletPage() {
   const [mnemonic, setMnemonic] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
+  const [password] = useState<string>("");
   const [confirmWordIndex, setConfirmWordIndex] = useState<number | null>(null);
   const [confirmInput, setConfirmInput] = useState("");
   const setFromMnemonic = useWalletStore((s) => s.setFromMnemonic);
@@ -47,7 +45,6 @@ export default function CreateWalletPage() {
   // Auto-start generation as soon as the page opens
   useEffect(() => {
     handleCreate();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function closeAllAndGoHome() {
@@ -59,19 +56,7 @@ export default function CreateWalletPage() {
     router.push("/");
   }
 
-  async function handleSave() {
-    const trimmed = mnemonic.trim();
-    if (!validateMnemonic(trimmed)) { push("Generate mnemonic first", "error"); return; }
-    if (!password) { push("Set a password to encrypt your seed", "error"); return; }
-    if (confirmWordIndex !== null) {
-      const w = trimmed.split(" ")[confirmWordIndex] ?? "";
-      if ((confirmInput || "").trim().toLowerCase() !== w) { push(`Word #${confirmWordIndex + 1} does not match`, "error"); return; }
-    }
-    await saveEncrypted("seed", trimmed, password);
-    setFromMnemonic(trimmed, 0);
-    push("Wallet created", "success");
-    router.push("/dashboard");
-  }
+  // Removed unused handleSave function
 
   function HeroBackdrop() {
     return (
@@ -175,7 +160,7 @@ export default function CreateWalletPage() {
         <div className="space-y-4">
           <div className="text-center text-2xl font-extrabold">So, let’s check</div>
           <p className="text-sm text-gray-400 text-center">
-            To check whether you’ve written down your recovery phrase correctly, please enter the {verifyIdx.map((v, i) => `${v + 1}${i < verifyIdx.length - 1 ? (i === verifyIdx.length - 2 ? ", and " : ", ") : ""}`).join("")} words.
+            To check whether you&apos;ve written down your recovery phrase correctly, please enter the {verifyIdx.map((v, i) => `${v + 1}${i < verifyIdx.length - 1 ? (i === verifyIdx.length - 2 ? ", and " : ", ") : ""}`).join("")} words.
           </p>
           {(() => {
             const words = mnemonic.split(" ");

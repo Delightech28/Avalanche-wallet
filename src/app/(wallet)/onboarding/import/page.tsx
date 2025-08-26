@@ -26,7 +26,7 @@ export default function ImportSeedPage() {
       setFromMnemonic(trimmed, 0);
       push("Wallet imported", "success");
       router.push("/dashboard");
-    } catch (e) {
+    } catch {
       push("Import failed", "error");
     } finally {
       setLoading(false);
