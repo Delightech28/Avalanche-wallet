@@ -38,7 +38,7 @@ async function deriveKey(password: string, salt: Uint8Array): Promise<CryptoKey>
   return crypto.subtle.deriveKey(
     {
       name: "PBKDF2",
-      salt,
+      salt: salt as BufferSource,
       iterations: 250000,
       hash: "SHA-256",
     },
@@ -54,7 +54,7 @@ export async function encryptString(plaintext: string, password: string): Promis
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const key = await deriveKey(password, salt);
   const ciphertext = await crypto.subtle.encrypt(
-    { name: "AES-GCM", iv },
+    { name: "AES-GCM", iv: iv as BufferSource },
     key,
     encoder.encode(plaintext)
   );
@@ -70,7 +70,7 @@ export async function decryptToString(payload: EncryptedPayload, password: strin
   const salt = new Uint8Array(base64ToBuffer(payload.salt));
   const key = await deriveKey(password, salt);
   const decrypted = await crypto.subtle.decrypt(
-    { name: "AES-GCM", iv },
+    { name: "AES-GCM", iv: iv as BufferSource },
     key,
     base64ToBuffer(payload.ciphertext)
   );
